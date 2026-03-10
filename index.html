@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Horizon</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin:0;
+    background: linear-gradient(135deg, #e0f7fa, #e8eaf6);
+    color: #333;
+}
+
+/* Header */
+header{
+    background: linear-gradient(135deg, #4a6cf7, #6a8cff);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+header h1{
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+header p{
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* Navigation Bar */
+nav{
+    background:#222;
+    padding:15px 0;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    margin:0 20px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:17px;
+    padding:8px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    transition: 0.3s;
+}
+
+nav a.active{
+    background:#ffcc00;
+    color:#222;
+}
+
+nav a:hover{
+    background:#ffd633;
+}
+
+/* Container */
+.container{
+    padding:50px 20px;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cards / Sections */
+.section{
+    display:none;
+    background:white;
+    padding:35px;
+    margin:20px 0;
+    width:80%;
+    max-width:700px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.section:hover{
+    transform: translateY(-5px);
+    box-shadow:0 12px 25px rgba(0,0,0,0.2);
+}
+
+.section h2{
+    color:#4a6cf7;
+    margin-bottom:15px;
+}
+
+.section ul{
+    list-style: disc;
+    padding-left: 20px;
+}
+
+/* Footer */
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Digital Horizon</h1>
+<p>Discover, Learn, and Explore the World of Web Design</p>
+</header>
+
+<nav>
+<a class="active" onclick="showSection('home')">Home</a>
+<a onclick="showSection('discover')">Discover</a>
+<a onclick="showSection('connect')">Connect</a>
+</nav>
+
+<div class="container">
+<div id="home" class="section" style="display:block;">
+<h2>Welcome to Digital Horizon</h2>
+<p>Digital Horizon is a creative space where beginners can explore web design basics. Learn how to combine structure, style, and responsive design to make websites that look clean and modern.</p>
+</div>
+
+<div id="discover" class="section">
+<h2>What You’ll Learn</h2>
+<ul>
+<li>Build web pages using HTML</li>
+<li>Style them beautifully with CSS</li>
+<li>Create responsive layouts for all devices</li>
+<li>Understand design principles for modern websites</li>
+</ul>
+</div>
+
+<div id="connect" class="section">
+<h2>Get in Touch</h2>
+<p>Have questions or ideas? Reach out and connect!</p>
+<p>Email: atemo@gmail.com</p>
+<p>Location: Philippines</p>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Digital Horizon | Explore, Learn, Create</p>
+</footer>
+
+<script>
+// Function to show sections on nav click
+function showSection(id){
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(sec => sec.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+
+    // Update active nav link
+    const links = document.querySelectorAll('nav a');
+    links.forEach(link => link.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
